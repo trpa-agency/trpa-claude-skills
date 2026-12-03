@@ -2,6 +2,12 @@
 
 Newest first. One entry per decision someone could reasonably re-litigate. Record the why, not the what; the what is in git.
 
+## 2026-12-03: Data validation tuning lives in each project repo; the agency conventions in the skill are proposed, not adopted
+
+**Why:** `trpa-data-validation` is installed read only from this marketplace, so a project cannot tune it by editing it. Expected values, known exceptions, accepted tests, and realistic edge cases go in the project's own `docs/VALIDATION.md`, which travels with the code the same way the handoff docs do (see 2026-10-23, repo memory lives in tracked docs). The APN formats in `references/conventions.md` are verified against all 61,275 parcels on maps.trpa.org. The null, blank, and N/A rule, field naming, and year formats are the skill's opinion: the agency has argued about them for a decade without settling, so the skill reports departures as findings for the project lead rather than errors to fix.
+**Alternatives considered:** A per project fork of the skill (drifts, and staff would edit agency rules); writing tuning to Claude auto memory (machine local); declaring the conventions agency standard now (no one with authority has adopted them).
+**Revisit if:** TRPA adopts a data standard, at which point `conventions.md` cites it and departures become errors.
+
 ## 2026-10-28: The story map skill's image script needs Pillow
 
 **Why:** `trpa-storymap-to-webpage` has to resize story images (often 5,000 pixels wide) and strip their EXIF, because drone photos carry GPS. The standard library cannot decode or re-encode JPEG or PNG. Pillow ships with `arcgispro-py3`, which every machine that runs TRPA skills already has, so `prep_images.py` uses it. The extractor and the link checker stay standard library, as the repo's scripts rule asks.
