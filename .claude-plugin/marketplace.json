@@ -80,6 +80,11 @@
       "name": "trpa-storymap-to-webpage",
       "source": "./skills/trpa-storymap-to-webpage",
       "description": "Rebuild an ArcGIS StoryMap (story, collection, or briefing) as a single-file TRPA web page on GitHub Pages: an extractor that outlines every block and checks every web map layer, image prep, a link checker, and a tested block template with scrolling map sidecars, swipes, galleries, timelines, and Survey123 embeds."
+    },
+    {
+      "name": "trpa-data-validation",
+      "source": "./skills/trpa-data-validation",
+      "description": "QA and data validation for TRPA pipelines and datasets: loads the repo's memory and code, tunes itself to the project in docs/VALIDATION.md, checks code against its claims and data against the code, flags null, blank, and N/A ambiguity, checks APN, field, and year conventions, compares to sources of truth, flags year over year anomalies, proposes tests and edge cases, scores findings by confidence, and writes a summary for the project lead."
     }
   ],
   "url": "https://github.com/trpa-agency/trpa-claude-skills"

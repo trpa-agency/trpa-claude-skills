@@ -20,6 +20,7 @@ A Claude plugin marketplace containing the skills used by Tahoe Regional Plannin
 | `trpa-transportation-tracker` | Transportation Tracker: strategies and colors, projects and funding routes, Data Trend embeds, data repos |
 | `trpa-climate-dashboard` | Climate Resilience Dashboard framework and patterns |
 | `trpa-pod` | Department pod playbook, one department at a time: intake, scoping, the beta app template, and the graduate-or-archive rule |
+| `trpa-data-validation` | QA and data validation for pipelines and datasets: code against claims, data against code, null and APN conventions, sources of truth, year over year checks, tests, and a lead summary with confidence scores |
 | `trpa-storymap-to-webpage` | Rebuild an ArcGIS StoryMap as a TRPA web page on GitHub Pages: extractor with web map layer checks, image prep, link checker, and a block template |
 
 ## Design system
@@ -56,7 +57,7 @@ You need Claude Code or Cowork installed first.
 Or install everything:
 
 ```
-/plugin install trpa-brand@trpa-claude-skills trpa-eip-brand@trpa-claude-skills tahoe-living-brand@trpa-claude-skills trpa-dashboard-stack@trpa-claude-skills trpa-dashboard-qa@trpa-claude-skills trpa-repo-handoff@trpa-claude-skills trpa-data-services@trpa-claude-skills trpa-zoning-services@trpa-claude-skills trpa-climate-dashboard@trpa-claude-skills ltinfo-platform@trpa-claude-skills trpa-threshold-dashboard@trpa-claude-skills trpa-monitoring-dashboard@trpa-claude-skills trpa-transportation-tracker@trpa-claude-skills trpa-pod@trpa-claude-skills trpa-storymap-to-webpage@trpa-claude-skills
+/plugin install trpa-brand@trpa-claude-skills trpa-eip-brand@trpa-claude-skills tahoe-living-brand@trpa-claude-skills trpa-dashboard-stack@trpa-claude-skills trpa-dashboard-qa@trpa-claude-skills trpa-repo-handoff@trpa-claude-skills trpa-data-services@trpa-claude-skills trpa-zoning-services@trpa-claude-skills trpa-climate-dashboard@trpa-claude-skills ltinfo-platform@trpa-claude-skills trpa-threshold-dashboard@trpa-claude-skills trpa-monitoring-dashboard@trpa-claude-skills trpa-transportation-tracker@trpa-claude-skills trpa-pod@trpa-claude-skills trpa-storymap-to-webpage@trpa-claude-skills trpa-data-validation@trpa-claude-skills
 ```
 
 **To check what's installed:** `/plugin list`
@@ -99,6 +100,11 @@ trpa-claude-skills/
     │   └── references/
     │       ├── arcgis-server-catalog.md
     │       └── ltinfo-tabular-catalog.md
+    ├── trpa-data-validation/
+    │   ├── SKILL.md
+    │   ├── assets/             # docs/VALIDATION.md template
+    │   ├── references/         # conventions, sources of truth, report template
+    │   └── scripts/            # profile_data.py
     ├── trpa-eip-brand/
     ├── trpa-monitoring-dashboard/
     ├── trpa-repo-handoff/
