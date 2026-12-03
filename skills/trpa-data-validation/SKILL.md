@@ -34,9 +34,10 @@ Read, in this order, whatever exists:
 
 1. `CLAUDE.md`, `docs/CONTEXT.md`, `docs/HANDOFF.md` (the repo memory from `trpa-repo-handoff`)
 2. `docs/VALIDATION.md` (this skill's project tuning)
-3. `docs/METHODS.md` and `docs/CHANGELOG.md` (from `trpa-data-engineering`)
-4. `config.yaml`, then `scripts/`, then `notebooks/` in run order
-5. The output files the code writes, from the paths in `config.yaml`
+3. `docs/METHODS.md` and `docs/CHANGELOG.md` (from `trpa-data-engineering`). Older repos keep these elsewhere, often `Methods.md` inside the pipeline folder, plus known issues notes next to the QA data; search for them.
+4. The config (`config.yaml`, or `config.py` in older pipelines), then `scripts/` or `steps/`, then `notebooks/`, in run order
+5. The output files the code writes, from the paths in the config, and any QA tables the pipeline writes about itself
+6. `git log` since the last QA output was written, so you know whether those QA tables still describe the current code
 
 Build a short inventory before checking anything: inputs (with their source system), each transform step, outputs, and the claims the repo makes about them. A claim is any sentence in a docstring, comment, README, METHODS.md, or the user's own words that says what the code does or what the data contains ("drops retired parcels", "one row per APN per year", "units are deed restricted only").
 
@@ -60,7 +61,9 @@ For each claim in the inventory, read the code that implements it and decide whe
 - Joins: key type mismatches (APN as number loses leading zeros), many to one joins that multiply rows, left joins whose unmatched rows are never counted.
 - Aggregations: sums over columns that mix units, counts that include nulls or duplicates.
 - Year handling: fiscal versus calendar year, a year parsed from a date in the wrong time zone, hardcoded years.
-- Silent drops: `dropna`, `drop_duplicates`, `inner` joins, and `try` blocks that swallow errors. Every drop should be counted and logged.
+- Silent drops: `dropna`, `drop_duplicates`, `inner` joins, `fillna(0)` on a coerced column, and `try` blocks that swallow errors. Every drop should be counted and logged in the unit that matters (units or dollars, not only rows).
+- Deduplication rules: `max` or `first` over duplicate keys is only safe when one of the duplicates is a placeholder. When both carry a value, units disappear. Find the case in the data before scoring it.
+- The pipeline's own QA: find what each self check compares. A reconciliation that compares the output to the pipeline's own intermediate frame is circular and cannot see anything lost before that frame. The total to compare against is the one computed from the raw input files.
 
 Record each claim as checked with a confidence level, quoting the file and line.
 
@@ -70,14 +73,19 @@ Run the profiler on every input and output table:
 
 ```
 python scripts/profile_data.py <file.csv> [--apn-col APN --county-col COUNTY] [--year-col YEAR --value-col UNITS --group-col JURISDICTION] [--json out.json]
+python scripts/profile_data.py <analyst.csv> --wide --apn-col APN
 ```
+
+Use `--wide` for analyst files with one column per year (`APN, 2012 Final, 2013 Final, ...`): it melts the year columns into `YEAR` and `VALUE` and also counts, per row, leading blanks (the parcel did not exist yet), trailing blanks, blanks between two years that have values, and rows blank in every year.
 
 It is standard library Python and runs under `arcgispro-py3`. For a feature class or SDE table, export to CSV first (`arcpy.conversion.ExportTable`) or read it with pandas and write a CSV. It reports, per column:
 
 - Real nulls, empty strings, whitespace only strings, and N/A style tokens (`N/A`, `NA`, `null`, `None`, `-`, `0` in a text column), counted separately, because they mean different things and filters treat them differently.
 - Leading or trailing whitespace on otherwise valid values.
 - Mixed types in one column.
-- APN format by county, using the patterns in `references/conventions.md`.
+- APN format by county and, for El Dorado, by year, using the patterns in `references/conventions.md`.
+- One parcel listed under two APN spellings in the same year with a value on both (`036-380-24` and `036-380-024`), which a pipeline either double counts or silently deduplicates.
+- Blank value cells separately from text that is not a number.
 - Year values that are not four digit years, or fall outside a plausible range.
 - With `--year-col` and `--value-col`, totals by year (and by group) with the year over year percent change. Changes past the threshold in `docs/VALIDATION.md` (default 10 percent) are flagged.
 
@@ -86,6 +94,11 @@ Then confirm the data meets the conditions the code imposes. If the code filters
 ### 5. Check against sources of truth
 
 `references/sources-of-truth.md` names the authoritative source for each common entity and holds baseline counts, so routine checks do not need to fetch. When the check needs current data (a parcel list, APNs flagged as retired or split), pull only the fields you need from the endpoint listed there, with the query patterns in the `trpa-data-services` skill. Compare counts, key coverage (keys in the output missing from the source and the reverse), and a sample of attribute values.
+
+Do these two comparisons on every run, because a pipeline's own QA tables cannot catch them:
+
+1. **Raw inputs against the output.** Recompute the headline totals straight from the raw input files (the profiler's year totals do this) and compare them to the output, year by year. Do not take the totals from the pipeline's QA tables; they may share the pipeline's bugs.
+2. **Local output against the published copy.** When the output is also published (a maps.trpa.org service, an LT Info table, an AGOL layer), compare the two year by year. A difference means someone edited one of them by hand, or the local QA tables are stale. Check `last_edited_date` on the differing rows and the git log for the date, and find out whether the code would undo the edit on the next run. A hand fix that the code reverses is a Definite error in the code.
 
 When a fetch returns numbers that differ from the baselines in `references/sources-of-truth.md`, say so in the report. Do not edit this skill; the maintainer refreshes the baselines.
 

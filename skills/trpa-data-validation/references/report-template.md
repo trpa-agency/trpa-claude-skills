@@ -5,7 +5,7 @@ Copy this shape. The first section is for the project lead and must read on its 
 ```
 # Data validation: <project name>
 **Date:** <YYYY-MM-DD>
-**Reviewed by:** <person> with Claude
+**Reviewed by:** <person or team> with Claude (follow the repo's attribution rule; some TRPA repos ban staff names)
 **Repo and commit:** <repo>, <short hash>
 **Scope:** <which scripts, notebooks, and outputs>
 
