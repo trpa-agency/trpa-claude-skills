@@ -2,6 +2,12 @@
 
 Newest first. One entry per decision someone could reasonably re-litigate. Record the why, not the what; the what is in git.
 
+## 2026-12-03: Data validation recomputes totals from raw inputs and checks the published copy
+
+**Why:** The first live run of `trpa-data-validation` on the Parcel Development History pipeline found its residential reconciliation compared the output to the pipeline's own deduplicated frame, so a unit lost in deduplication showed a difference of zero. The published layer had also been hand edited to fix that loss, and the code would undo the edit on the next run. Neither shows up in the pipeline's QA tables. The skill now treats raw input totals and the published copy as the comparisons that count.
+**Alternatives considered:** Trusting the pipeline's QA tables when they exist (they share its bugs); checking only the local output (misses hand edits).
+**Revisit if:** pipelines start publishing directly from tested code with no hand edits, and their reconciliations read raw inputs.
+
 ## 2026-12-03: Data validation tuning lives in each project repo; the agency conventions in the skill are proposed, not adopted
 
 **Why:** `trpa-data-validation` is installed read only from this marketplace, so a project cannot tune it by editing it. Expected values, known exceptions, accepted tests, and realistic edge cases go in the project's own `docs/VALIDATION.md`, which travels with the code the same way the handoff docs do (see 2026-10-23, repo memory lives in tracked docs). The APN formats in `references/conventions.md` are verified against all 61,275 parcels on maps.trpa.org. The null, blank, and N/A rule, field naming, and year formats are the skill's opinion: the agency has argued about them for a decade without settling, so the skill reports departures as findings for the project lead rather than errors to fix.
