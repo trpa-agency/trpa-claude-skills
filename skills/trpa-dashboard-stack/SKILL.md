@@ -425,7 +425,7 @@ Every dashboard follows this structure. The template below uses EIP brand tokens
 
 - **Always enable** `sortable`, `filter`, and `resizable` on all columns via `defaultColDef`.
 - **Enable pagination** with `paginationPageSize: 25` for read-only reporting tables. Skip it when the grid is a working surface the user edits or scans top to bottom (ranking, picking, QA review): paging hides rows the user is comparing. Say so in a comment in the file.
-- **Text contrast in grids and labels:** EIP Blue `#007DC3` and TRPA Blue `#0072CE` fall just under 4.5:1 on white. Keep them for fills, icons, and large text; use a darker step (EIP `#0068A8`, or the brand navy) for text-sized links and labels. Check every tinted-background badge pair before shipping.
+- **Text contrast in grids and labels:** EIP Blue `#007DC3` falls just under 4.5:1 on white (4.45), and TRPA Blue `#0072CE` passes on white (4.89) but not on `#F5F5F5` (4.48). Keep EIP Blue for fills, icons, and large text; use a darker step (EIP `#0068A8`, or the brand navy) for text-sized links and labels. Every brand color is checked in `references/brand-contrast.md` of `trpa-accessibility`. Check every tinted-background badge pair before shipping.
 - **Use `domLayout: 'autoHeight'`** when the grid is inside a tab or scrollable container. Use a fixed-height div (`style="height: 500px"`) when the grid is the main content.
 - **Include a CSV export button** using Calcite:
   ```html

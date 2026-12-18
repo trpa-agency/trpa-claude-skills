@@ -22,6 +22,7 @@ A Claude plugin marketplace containing the skills used by Tahoe Regional Plannin
 | `trpa-pod` | Department pod playbook, one department at a time: intake, scoping, the beta app template, and the graduate-or-archive rule |
 | `trpa-data-validation` | QA and data validation for pipelines and datasets: code against claims, data against code, null and APN conventions, sources of truth, year over year checks, tests, and a lead summary with confidence scores |
 | `trpa-storymap-to-webpage` | Rebuild an ArcGIS StoryMap as a TRPA web page on GitHub Pages: extractor with web map layer checks, image prep, link checker, and a block template |
+| `trpa-accessibility` | Web accessibility standard (WCAG 2.2 AA, which covers the ADA Title II rule): static HTML scanner, axe-core browser run, brand colors checked for contrast, accessible patterns for Plotly, ArcGIS, Calcite, and AG Grid, manual checks, and an audit report |
 
 ## Design system
 
@@ -57,7 +58,7 @@ You need Claude Code or Cowork installed first.
 Or install everything:
 
 ```
-/plugin install trpa-brand@trpa-claude-skills trpa-eip-brand@trpa-claude-skills tahoe-living-brand@trpa-claude-skills trpa-dashboard-stack@trpa-claude-skills trpa-dashboard-qa@trpa-claude-skills trpa-repo-handoff@trpa-claude-skills trpa-data-services@trpa-claude-skills trpa-zoning-services@trpa-claude-skills trpa-climate-dashboard@trpa-claude-skills ltinfo-platform@trpa-claude-skills trpa-threshold-dashboard@trpa-claude-skills trpa-monitoring-dashboard@trpa-claude-skills trpa-transportation-tracker@trpa-claude-skills trpa-pod@trpa-claude-skills trpa-storymap-to-webpage@trpa-claude-skills trpa-data-validation@trpa-claude-skills
+/plugin install trpa-brand@trpa-claude-skills trpa-eip-brand@trpa-claude-skills tahoe-living-brand@trpa-claude-skills trpa-dashboard-stack@trpa-claude-skills trpa-dashboard-qa@trpa-claude-skills trpa-repo-handoff@trpa-claude-skills trpa-data-services@trpa-claude-skills trpa-zoning-services@trpa-claude-skills trpa-climate-dashboard@trpa-claude-skills ltinfo-platform@trpa-claude-skills trpa-threshold-dashboard@trpa-claude-skills trpa-monitoring-dashboard@trpa-claude-skills trpa-transportation-tracker@trpa-claude-skills trpa-pod@trpa-claude-skills trpa-storymap-to-webpage@trpa-claude-skills trpa-data-validation@trpa-claude-skills trpa-accessibility@trpa-claude-skills
 ```
 
 **To check what's installed:** `/plugin list`
@@ -91,6 +92,11 @@ trpa-claude-skills/
 └── skills/
     ├── tahoe-living-brand/
     ├── trpa-brand/
+    ├── trpa-accessibility/
+    │   ├── SKILL.md
+    │   ├── assets/             # accessibility statement template
+    │   ├── references/         # WCAG 2.2 AA criteria, brand contrast, stack patterns, report template
+    │   └── scripts/            # a11y_check.py, contrast.py, axe_run.js
     ├── ltinfo-platform/
     ├── trpa-climate-dashboard/
     ├── trpa-dashboard-qa/

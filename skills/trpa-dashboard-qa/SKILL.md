@@ -45,18 +45,21 @@ Work through each section in order. For each item, mark **Pass / Fail / N/A** an
 - [ ] **Acronyms defined at first use.** Even EIP, BMPs, SEZ, VMT, TAU, CFA — define them.
 - [ ] **TRPA Style Guide rules applied.** Oxford comma, "50 percent" in prose, dates abbreviated with specific days (Jan. 1, 2026), gender-neutral language.
 
-### 3. Accessibility (WCAG 2.1 AA target)
+### 3. Accessibility (WCAG 2.2 AA, the agency standard)
 
-- [ ] **Color contrast ≥ 4.5:1** for body text against background, ≥ 3:1 for large text and UI components. Check with [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/).
+The full standard, scanner, and audit loop are in the `trpa-accessibility` skill. At minimum before a deploy, run `python scripts/a11y_check.py <folder>` from that skill and the axe-core run in a browser, and fix every FAIL.
+
+- [ ] **Color contrast ≥ 4.5:1** for body text against background, ≥ 3:1 for large text and UI components. Check with `scripts/contrast.py` in `trpa-accessibility`, or the [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/).
 - [ ] **Charts not color-only.** Patterns, labels, or annotations carry the meaning for color-blind users.
 - [ ] **All interactive elements keyboard-reachable.** Tab through the page. Focus indicators visible.
 - [ ] **Alt text on every meaningful image.** Decorative images use `alt=""`.
 - [ ] **Headings in proper hierarchy.** One `<h1>`, then `<h2>` → `<h3>`, no skipping levels.
 - [ ] **Form inputs labeled.** Use `<label for="...">` or `aria-label`.
 - [ ] **Maps have a non-map alternative** for screen readers — a data table or summary text covering the same information.
-- [ ] **Color contrast on charts** — TRPA Blue (`#0072CE`) on white passes 4.5:1; navy (`#003B71`) is even better. Avoid placing Olive (`#B5A64C`) or Ice (`#B4CBE8`) on white for text — they fail.
+- [ ] **Color contrast on charts** — TRPA Blue (`#0072CE`) on white passes 4.5:1; navy (`#003B71`) is even better. Avoid placing Olive (`#B5A64C`) or Ice (`#B4CBE8`) on white for text — they fail. See `references/brand-contrast.md` in `trpa-accessibility` for every brand color.
+- [ ] **Calcite controls labeled.** Every `calcite-switch`, `calcite-select`, `calcite-combobox`, and `calcite-slider` has a `label` attribute; a native `<label>` around it does not count.
 
-If `accessibility-review` skill is installed, use it for a deeper audit on stakes-y deployments.
+For a full audit with a written report, use `trpa-accessibility`.
 
 ### 4. Responsive Layout
 
@@ -156,4 +159,4 @@ When invoked, produce a checklist report (Markdown) with:
 
 - **`trpa-dashboard-stack`** — defines the tech stack the dashboards are built in.
 - **`trpa-brand` / `trpa-eip-brand` / `tahoe-living-brand`** — for the brand verification step.
-- **`accessibility-review`** — deeper a11y audit when needed.
+- **`trpa-accessibility`** — the agency accessibility standard and full audit.
