@@ -2,6 +2,12 @@
 
 Newest first. One entry per decision someone could reasonably re-litigate. Record the why, not the what; the what is in git.
 
+## 2026-12-18: The agency accessibility target is WCAG 2.2 AA, checked by a static scan plus axe-core
+
+**Why:** The ADA Title II rule requires WCAG 2.1 AA (compliance dates moved to April 26, 2027 and April 26, 2028 by the April 20, 2026 interim final rule). WCAG 2.2 AA contains all of 2.1 AA plus six criteria, so building to 2.2 meets the rule and its likely next revision in one pass. `trpa-accessibility` pairs a standard library source scanner (runs anywhere, gates a Pages workflow) with axe-core run in a browser, because the first test on `tools/permitting/public-notice.html` showed each catches what the other cannot: the scan found unlabeled Calcite switches in source, axe confirmed them and found a 3.09:1 header link whose color comes from rendered CSS. The brand chart sequence stays as is; series that fail 3:1 (orange, olive, ice) pass by direct labels, outlines, or a second channel instead of new colors.
+**Alternatives considered:** Targeting 2.1 AA only (meets the rule, rework later); axe-core or pa11y alone (needs Node or a browser, cannot run in every environment); darkening the chart palette (breaks brand recognition for a fix labels already give).
+**Revisit if:** DOJ changes the required standard or dates again, counsel decides which compliance date applies to TRPA, or the agency adopts a different testing tool.
+
 ## 2026-12-03: Data validation recomputes totals from raw inputs and checks the published copy
 
 **Why:** The first live run of `trpa-data-validation` on the Parcel Development History pipeline found its residential reconciliation compared the output to the pipeline's own deduplicated frame, so a unit lost in deduplication showed a difference of zero. The published layer had also been hand edited to fix that loss, and the code would undo the edit on the next run. Neither shows up in the pipeline's QA tables. The skill now treats raw input totals and the published copy as the comparisons that count.

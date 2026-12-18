@@ -1,30 +1,34 @@
 # Handoff
 
-**Last updated:** 2026-12-03 by Mason Bindl with Claude
+**Last updated:** 2026-12-18 by Mason Bindl with Claude
 **Branch:** main
 **Handed to:** nobody yet
 
 ## Where it stands
 
-Sixteen skills are in the marketplace. `trpa-data-validation` (added Dec. 3, 2026 from the design note) has had its first live run, on the Parcel Development History pipeline in `trpa-agency/Reporting`. That run found a real bug: the pipeline's S02 deduplication drops 1 unit a year for 2018 to 2025, and its own QA check cannot see it. The report is in that repo at `outputs/validation/validation-report-2026-12-03.md`, with a drafted `docs/VALIDATION.md`; both are uncommitted there. The skill gaps the run exposed are fixed: El Dorado APN format is year aware (2-digit before 2018), the profiler reads wide analyst CSVs with `--wide`, counts blanks separately from bad text, and flags one parcel under two APN spellings, and SKILL.md now requires comparing totals from the raw inputs and the published layer rather than trusting a pipeline's own QA. `dist/trpa-data-validation.zip` is rebuilt.
+Seventeen skills are in the marketplace. `trpa-accessibility` (added Dec. 18, 2026) sets WCAG 2.2 AA as the agency target and carries a static scanner (`a11y_check.py`), an axe-core browser runner (`axe_run.js`), a contrast calculator, every brand color checked for contrast, stack patterns, a manual check list, an audit report template, and an accessibility statement. It has not been through skill-creator test prompts yet. Its first scan of `trpa-agency/tools` (45 pages) found 41 failures, mostly Calcite switches and selects wrapped in native labels, plus focus outlines removed with no replacement, one page without `lang`, and one unlabeled textarea. The token stylesheet in that repo has five text pairs under 4.5:1, listed in the skill's `references/brand-contrast.md`. `trpa-dashboard-qa` now points to the new skill, and the stack skill's claim that TRPA Blue fails on white is corrected (it passes at 4.89; EIP Blue is the one at 4.45). `dist/` zips for the three changed skills are rebuilt.
+
+`trpa-data-validation` (added Dec. 3, 2026 from the design note) has had its first live run, on the Parcel Development History pipeline in `trpa-agency/Reporting`. That run found a real bug: the pipeline's S02 deduplication drops 1 unit a year for 2018 to 2025, and its own QA check cannot see it. The report is in that repo at `outputs/validation/validation-report-2026-12-03.md`, with a drafted `docs/VALIDATION.md`; both are uncommitted there. The skill gaps the run exposed are fixed: El Dorado APN format is year aware (2-digit before 2018), the profiler reads wide analyst CSVs with `--wide`, counts blanks separately from bad text, and flags one parcel under two APN spellings, and SKILL.md now requires comparing totals from the raw inputs and the published layer rather than trusting a pipeline's own QA. `dist/trpa-data-validation.zip` is rebuilt.
 
 The 2026-10-28 `trpa-storymap-to-webpage` work and the 2026-10-26 `trpa-monitoring-dashboard` and `ltinfo-platform` work stand.
 
 ## Next steps
 
-1. Upload the rebuilt `dist/trpa-data-validation.zip` to claude.ai and Cowork. In `trpa-agency/Reporting`, answer the open items in `docs/VALIDATION.md` (project lead, whether 036-380-024 is 1 or 2 units, the 2024 and 2025 TAU decline), fix S02 and S06 per the report, and commit both files. A second live run on a different kind of pipeline (monitoring data, not parcels) would test the skill beyond APN work.
-2. Add the agency REST endpoint directory to `skills/trpa-data-validation/references/sources-of-truth.md` when it is finished, with a baseline count and pull date per row.
-3. Install the new skill on each machine: `/plugin marketplace update trpa-claude-skills`, then `/plugin install trpa-storymap-to-webpage@trpa-claude-skills trpa-data-validation@trpa-claude-skills`. Upload `dist/trpa-storymap-to-webpage.zip` to claude.ai and Cowork; an earlier upload of the draft never saved to the profile.
-4. Run a second end-to-end test of `trpa-storymap-to-webpage` against the fixed version, ideally on "Lake Tahoe Shoreline Public Safety Facilities" (14 web maps, timelines, a slideshow). Then delete the pre-repo draft in Mason's local `Documents\GitHub\skills\` folder so only this copy remains.
-5. Update installs from the 2026-10-26 work: upload `dist/trpa-monitoring-dashboard.zip` and a rebuilt `dist/ltinfo-platform.zip` to claude.ai and Cowork, which do not auto update.
-6. Merge `MTB-Edits` in `trpa-agency/Monitoring` and `mtb-edits` in `trpa-agency/tools`. The monitoring skill's template copies load the kit from `https://trpa-agency.github.io/Monitoring/ltinfo/kit/`, which does not exist until that merge deploys.
-7. Fix the stale design system links: the page moved from `qa/general/` to `qa/data/` in the tools repo, but `trpa-brand`, `trpa-eip-brand`, `tahoe-living-brand`, `trpa-dashboard-stack`, and the README still link `qa/general/design-system.html`. The README also has five em dashes in its skill table and two headings.
-8. Install `trpa-pod` on each machine if not done, and merge `mtb-edits` in the tools repo so the pods folders and `qa/_template/` are live.
-9. First real pod engagement with a proper intake doc: Long Range and Transportation Planning (TRIP is live) or Reporting and Accountability (fall reporting season).
-10. Run the three eval prompts in `skills/trpa-repo-handoff/evals/` with skill-creator on a real pipeline repo.
-11. Extend `trpa-dashboard-qa` into a full app verification skill (data integrity, UX states, security section, placeholder reviewer, runnable check script).
-12. Create the "TRPA Skills" Project in claude.ai with project memory on, the repo link, and the maintainer instructions from `README.md`.
-13. Decide whether `trpa-data-engineering` (currently an account skill) belongs in this marketplace.
+1. Install `trpa-accessibility` on each machine (`/plugin marketplace update trpa-claude-skills`, then `/plugin install trpa-accessibility@trpa-claude-skills`) and upload `dist/trpa-accessibility.zip`, `dist/trpa-dashboard-qa.zip`, and `dist/trpa-dashboard-stack.zip` to claude.ai and Cowork. Run skill-creator test prompts: "audit the public notice tool for accessibility", "is this Plotly chart accessible", "write the accessibility statement for tools.trpa.gov".
+2. Fix the tools repo accessibility failures, starting with the design system page (other pages copy its patterns) and the five failing token pairs in `assets/trpa-tokens.css`. Then add `a11y_check.py --fail-on fail` to its Pages workflow. Send the LT Info host status color failures to Jeanne.
+3. Upload the rebuilt `dist/trpa-data-validation.zip` to claude.ai and Cowork. In `trpa-agency/Reporting`, answer the open items in `docs/VALIDATION.md` (project lead, whether 036-380-024 is 1 or 2 units, the 2024 and 2025 TAU decline), fix S02 and S06 per the report, and commit both files. A second live run on a different kind of pipeline (monitoring data, not parcels) would test the skill beyond APN work.
+4. Add the agency REST endpoint directory to `skills/trpa-data-validation/references/sources-of-truth.md` when it is finished, with a baseline count and pull date per row.
+5. Install the new skill on each machine: `/plugin marketplace update trpa-claude-skills`, then `/plugin install trpa-storymap-to-webpage@trpa-claude-skills trpa-data-validation@trpa-claude-skills`. Upload `dist/trpa-storymap-to-webpage.zip` to claude.ai and Cowork; an earlier upload of the draft never saved to the profile.
+6. Run a second end-to-end test of `trpa-storymap-to-webpage` against the fixed version, ideally on "Lake Tahoe Shoreline Public Safety Facilities" (14 web maps, timelines, a slideshow). Then delete the pre-repo draft in Mason's local `Documents\GitHub\skills\` folder so only this copy remains.
+7. Update installs from the 2026-10-26 work: upload `dist/trpa-monitoring-dashboard.zip` and a rebuilt `dist/ltinfo-platform.zip` to claude.ai and Cowork, which do not auto update.
+8. Merge `MTB-Edits` in `trpa-agency/Monitoring` and `mtb-edits` in `trpa-agency/tools`. The monitoring skill's template copies load the kit from `https://trpa-agency.github.io/Monitoring/ltinfo/kit/`, which does not exist until that merge deploys.
+9. Fix the stale design system links: the page moved from `qa/general/` to `qa/data/` in the tools repo, but `trpa-brand`, `trpa-eip-brand`, `tahoe-living-brand`, `trpa-dashboard-stack`, and the README still link `qa/general/design-system.html`. The README also has five em dashes in its skill table and two headings.
+10. Install `trpa-pod` on each machine if not done, and merge `mtb-edits` in the tools repo so the pods folders and `qa/_template/` are live.
+11. First real pod engagement with a proper intake doc: Long Range and Transportation Planning (TRIP is live) or Reporting and Accountability (fall reporting season).
+12. Run the three eval prompts in `skills/trpa-repo-handoff/evals/` with skill-creator on a real pipeline repo.
+13. Extend `trpa-dashboard-qa` into a full app verification skill (data integrity, UX states, security section, placeholder reviewer, runnable check script).
+14. Create the "TRPA Skills" Project in claude.ai with project memory on, the repo link, and the maintainer instructions from `README.md`.
+15. Decide whether `trpa-data-engineering` (currently an account skill) belongs in this marketplace.
 
 ## Open questions
 
