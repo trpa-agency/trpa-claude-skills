@@ -55,10 +55,26 @@ You need Claude Code or Cowork installed first.
 # ...etc
 ```
 
-Or install everything:
+Or install everything. The install command takes one plugin at a time, so run each line on its own:
 
 ```
-/plugin install trpa-brand@trpa-claude-skills trpa-eip-brand@trpa-claude-skills tahoe-living-brand@trpa-claude-skills trpa-dashboard-stack@trpa-claude-skills trpa-dashboard-qa@trpa-claude-skills trpa-repo-handoff@trpa-claude-skills trpa-data-services@trpa-claude-skills trpa-zoning-services@trpa-claude-skills trpa-climate-dashboard@trpa-claude-skills ltinfo-platform@trpa-claude-skills trpa-threshold-dashboard@trpa-claude-skills trpa-monitoring-dashboard@trpa-claude-skills trpa-transportation-tracker@trpa-claude-skills trpa-pod@trpa-claude-skills trpa-storymap-to-webpage@trpa-claude-skills trpa-data-validation@trpa-claude-skills trpa-accessibility@trpa-claude-skills
+/plugin install trpa-brand@trpa-claude-skills
+/plugin install trpa-eip-brand@trpa-claude-skills
+/plugin install tahoe-living-brand@trpa-claude-skills
+/plugin install trpa-dashboard-stack@trpa-claude-skills
+/plugin install trpa-dashboard-qa@trpa-claude-skills
+/plugin install trpa-repo-handoff@trpa-claude-skills
+/plugin install trpa-data-services@trpa-claude-skills
+/plugin install trpa-zoning-services@trpa-claude-skills
+/plugin install ltinfo-platform@trpa-claude-skills
+/plugin install trpa-threshold-dashboard@trpa-claude-skills
+/plugin install trpa-monitoring-dashboard@trpa-claude-skills
+/plugin install trpa-transportation-tracker@trpa-claude-skills
+/plugin install trpa-climate-dashboard@trpa-claude-skills
+/plugin install trpa-pod@trpa-claude-skills
+/plugin install trpa-data-validation@trpa-claude-skills
+/plugin install trpa-storymap-to-webpage@trpa-claude-skills
+/plugin install trpa-accessibility@trpa-claude-skills
 ```
 
 **To check what's installed:** `/plugin list`
