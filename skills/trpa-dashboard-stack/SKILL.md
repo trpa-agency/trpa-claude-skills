@@ -12,6 +12,7 @@ This skill defines the required tech stack and patterns. **Always pair with the 
 - **General TRPA tools** → `trpa-brand` (TRPA Blue `#0072CE`, Open Sans)
 - **EIP projects** → `trpa-eip-brand` (EIP palette, Lexend Deca)
 - **Housing / Tahoe Living** → `tahoe-living-brand` (sage/terracotta, Montserrat)
+- **Connecting Tahoe transportation plan and outreach sites**: `trpa-connecting-tahoe-brand` (teal and lake blue, Open Sans with 800 headings)
 
 ---
 
@@ -102,6 +103,14 @@ const BRAND_TEXT = '#0B1F41';  // EIP Navy
 const BRAND_COLORS = ['#5B7B6B', '#C4704B', '#6BA3BE', '#D4A843', '#3D6B4E', '#8B6F5E'];
 const BRAND_FONT = 'Montserrat, system-ui, sans-serif';
 const BRAND_TEXT = '#2C2C2C';
+```
+
+### Connecting Tahoe (trpa-connecting-tahoe-brand)
+
+```javascript
+const BRAND_COLORS = ['#2B94D1', '#044554', '#BA5B53', '#98CA4D', '#E4CB3F', '#54746A', '#9C6213', '#679650'];
+const BRAND_FONT = 'Open Sans, system-ui, sans-serif';
+const BRAND_TEXT = '#2B5561';
 ```
 
 ---

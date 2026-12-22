@@ -9,6 +9,7 @@ A Claude plugin marketplace containing the skills used by Tahoe Regional Plannin
 | `trpa-brand` | TRPA agency brand — TRPA Blue, color palette, typography, logo usage, writing style |
 | `trpa-eip-brand` | Lake Tahoe EIP brand — environmental program palette and styling |
 | `tahoe-living-brand` | Tahoe Living housing initiative brand — warm, community-focused identity |
+| `trpa-connecting-tahoe-brand` | Connecting Tahoe transportation plan and outreach brand: teal and lake blue palette with text-safe steps, the white header led by the Connecting Tahoe logo, and a starter page template |
 | `trpa-dashboard-stack` | Required tech stack for TRPA dashboards (Plotly + Calcite + ArcGIS SDK + AG Grid) |
 | `trpa-dashboard-qa` | Pre-deploy QA checklist for dashboards and web tools |
 | `trpa-repo-handoff` | How we hand off repo work between people: root CLAUDE.md plus docs/CONTEXT.md, HANDOFF.md, and DECISIONS.md, with a pre-flight check script |
@@ -30,7 +31,7 @@ The brand and stack skills are the machine-readable half of the TRPA Design Syst
 
 ## Lake Tahoe Info dashboards
 
-Four skills cover the laketahoeinfo.org dashboards TRPA feeds with embedded charts, maps, and dashboards: `ltinfo-platform` holds what the sites share (shell, tokens sampled from the live site, the embed contract, the anonymous `internalapi.laketahoeinfo.org` conventions), and `trpa-threshold-dashboard`, `trpa-monitoring-dashboard`, `trpa-transportation-tracker`, and `trpa-climate-dashboard` hold each site's framework, page anatomy, API routes, and file conventions. Always load `ltinfo-platform` with a dashboard skill. LT Info embeds use the platform's own styling, not the TRPA, EIP, or Tahoe Living brands.
+Four skills cover the laketahoeinfo.org dashboards TRPA feeds with embedded charts, maps, and dashboards: `ltinfo-platform` holds what the sites share (shell, tokens sampled from the live site, the embed contract, the anonymous `internalapi.laketahoeinfo.org` conventions), and `trpa-threshold-dashboard`, `trpa-monitoring-dashboard`, `trpa-transportation-tracker`, and `trpa-climate-dashboard` hold each site's framework, page anatomy, API routes, and file conventions. Always load `ltinfo-platform` with a dashboard skill. LT Info embeds use the platform's own styling, not the TRPA, EIP, Tahoe Living, or Connecting Tahoe brands.
 
 ## Without Claude Code
 
@@ -61,6 +62,7 @@ Or install everything. The install command takes one plugin at a time, so run ea
 /plugin install trpa-brand@trpa-claude-skills
 /plugin install trpa-eip-brand@trpa-claude-skills
 /plugin install tahoe-living-brand@trpa-claude-skills
+/plugin install trpa-connecting-tahoe-brand@trpa-claude-skills
 /plugin install trpa-dashboard-stack@trpa-claude-skills
 /plugin install trpa-dashboard-qa@trpa-claude-skills
 /plugin install trpa-repo-handoff@trpa-claude-skills
@@ -115,6 +117,10 @@ trpa-claude-skills/
     │   └── scripts/            # a11y_check.py, contrast.py, axe_run.js
     ├── ltinfo-platform/
     ├── trpa-climate-dashboard/
+    ├── trpa-connecting-tahoe-brand/
+    │   ├── SKILL.md
+    │   ├── assets/             # starter page template
+    │   └── logos/              # Connecting Tahoe and TRPA color logos
     ├── trpa-dashboard-qa/
     ├── trpa-dashboard-stack/
     ├── trpa-data-services/

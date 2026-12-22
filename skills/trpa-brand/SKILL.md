@@ -327,9 +327,10 @@ the *same thing* if it's the same color.
 | General TRPA agency tools                | **`trpa-brand`** (this)   |
 | EIP environmental projects               | `trpa-eip-brand`          |
 | Housing / Tahoe Living / Cultivating Community | `tahoe-living-brand` |
+| Transportation plan and outreach sites that carry the Connecting Tahoe logo | `trpa-connecting-tahoe-brand` |
 | Dashboard tech stack (always pair with)  | `trpa-dashboard-stack`    |
 
-All sub-brands share **TRPA Blue (PMS 285C / `#0072CE`)** as a connecting thread.
+EIP and the agency share the PMS 285 blue family as a connecting thread. Tahoe Living and Connecting Tahoe carry their own palettes. Transportation tools built for staff stay on this agency brand; Connecting Tahoe is for public plan and outreach sites only.
 
 ---
 
@@ -345,4 +346,4 @@ The token file it documents is `assets/trpa-tokens.css` in the `trpa-agency/tool
 <link rel="stylesheet" href="https://trpa-agency.github.io/tools/assets/trpa-tokens.css" />
 ```
 
-It defines the raw palettes (`--trpa-*`, `--eip-*`, `--tl-*`), the semantic tokens components read (`--brand-primary`, `--brand-primary-text`, `--brand-dark`, `--brand-accent`, `--brand-font`, `--brand-radius`, `--gray-bg`, `--gray-border`, `--gray-text`, `--status-*`, `--chart-1` to `--chart-8`), and the Calcite variable mapping. The agency layer is the default. Put `data-brand="eip"` or `data-brand="tahoe-living"` on `<html>` or `<body>` to switch everything inside it, and keep the page shell (header, footer, back link) agency blue. Write component CSS against the semantic tokens, not raw hex, so one tool can carry either brand.
+It defines the raw palettes (`--trpa-*`, `--eip-*`, `--tl-*`, `--ct-*`), the semantic tokens components read (`--brand-primary`, `--brand-primary-text`, `--brand-dark`, `--brand-accent`, `--brand-font`, `--brand-radius`, `--gray-bg`, `--gray-border`, `--gray-text`, `--status-*`, `--chart-1` to `--chart-8`), and the Calcite variable mapping. The agency layer is the default. Put `data-brand="eip"`, `data-brand="tahoe-living"`, or `data-brand="connecting-tahoe"` on `<html>` or `<body>` to switch everything inside it, and keep the page shell (header, footer, back link) agency blue. Write component CSS against the semantic tokens, not raw hex, so one tool can carry either brand.

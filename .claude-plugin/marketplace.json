@@ -22,6 +22,11 @@
       "description": "Tahoe Living / Cultivating Community brand guidelines — warm, equity-centered visual identity for TRPA's housing initiative. Distinct from institutional TRPA blue."
     },
     {
+      "name": "trpa-connecting-tahoe-brand",
+      "source": "./skills/trpa-connecting-tahoe-brand",
+      "description": "Connecting Tahoe brand guidelines, the transportation sub-brand for plan and outreach sites that carry the Connecting Tahoe logo: the six guide colors and their text-safe steps, Open Sans with 800 headings, the white header led by the Connecting Tahoe logo, page patterns from the TSMO Plan site, a chart colorway and Plotly layout, both logos, and a starter page template."
+    },
+    {
       "name": "trpa-dashboard-stack",
       "source": "./skills/trpa-dashboard-stack",
       "description": "TRPA's dashboard and web-app tech stack — Plotly.js, Calcite Design System, ArcGIS Maps SDK, AG Grid. CDN loading, page structure, coding patterns. Pair with a brand skill."

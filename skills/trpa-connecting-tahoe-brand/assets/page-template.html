@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan name | Connecting Tahoe | TRPA</title>
+  <meta name="description" content="One or two plain sentences on what this plan does for travel at Lake Tahoe." />
+
+  <!-- Connecting Tahoe page starter (trpa-connecting-tahoe-brand skill).
+       Patterns follow the TSMO Plan site, trpa-agency.github.io/TSMO.
+       Copy the two logos from the skill's logos/ folder into the site and fix the two src paths below.
+       Delete the bands you do not need. The chart band is the only part that needs Plotly. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Fallback values, so the page still renders in the brand if the token file does not load.
+       This block comes before the link on purpose: when the token file loads, its values win. -->
+  <style>
+    :root {
+      --ct-teal: #044554; --ct-blue: #2B94D1; --ct-red: #BA5B53; --ct-sage: #54746A; --ct-green: #98CA4D; --ct-gold: #E4CB3F;
+      --ct-blue-text: #2273A3; --ct-red-text: #A7524B; --ct-green-text: #5B792E;
+      --ct-teal-deep: #03323D; --ct-blue-light: #E6F2F9; --ct-mist: #BFDDEE;
+      --brand-primary: #2273A3; --brand-primary-text: #2273A3; --brand-primary-hover: #1B5E86; --brand-primary-light: #E6F2F9;
+      --brand-dark: #044554; --brand-text: #2B5561; --brand-page: #F3F7F8;
+      --gray-border: #DCE3E6; --gray-text: #5A6C73;
+      --brand-shadow: 0 4px 16px rgba(4, 69, 84, 0.14);
+      --status-success: #5B792E; --status-success-light: #EFF7E3;
+    }
+  </style>
+  <link rel="stylesheet" href="https://trpa-agency.github.io/tools/assets/trpa-tokens.css" />
+
+  <style>
+    :root { --bar-h: 76px; --wrap: 1180px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--bar-h); }
+    body { font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--brand-text); background: #fff; line-height: 1.6; }
+    img { display: block; max-width: 100%; }
+    a { color: var(--brand-primary-text); }
+    h1, h2, h3 { color: var(--brand-dark); }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.75rem; }
+    .skip { position: absolute; left: -999px; top: .5rem; background: #fff; color: var(--brand-dark); padding: .5rem .8rem; border-radius: 6px; z-index: 2000; }
+    .skip:focus { left: .5rem; }
+    :focus-visible { outline: 3px solid var(--ct-gold); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ct-teal); }
+
+    /* Header: white, because the Connecting Tahoe logo has dark lettering */
+    header.topbar { position: sticky; top: 0; z-index: 1000; background: #fff; color: var(--brand-dark); box-shadow: 0 1px 0 var(--gray-border), 0 1px 6px rgba(4,69,84,.08); }
+    .bar { max-width: var(--wrap); margin: 0 auto; height: var(--bar-h); padding: 0 1.75rem; display: flex; align-items: center; gap: 1rem; }
+    .bar .logo { flex-shrink: 0; line-height: 0; }
+    .bar .logo.program img { height: 62px; width: auto; }
+    .bar .logo.agency-logo { padding-left: 1rem; border-left: 1px solid var(--gray-border); }
+    .bar .logo.agency-logo img { height: 46px; width: auto; }
+    .bar .brand { display: flex; flex-direction: column; text-decoration: none; color: var(--brand-dark); line-height: 1.15; flex-shrink: 0; }
+    .bar .brand .program-name { color: var(--brand-primary-text); font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .bar .brand .name { font-size: 1.08rem; font-weight: 700; }
+    nav.sections { display: flex; gap: .2rem; margin-left: auto; }
+    nav.sections a { color: var(--brand-dark); text-decoration: none; font-size: .84rem; font-weight: 600; padding: .35rem .65rem; border-radius: 6px; white-space: nowrap; }
+    nav.sections a:hover { background: var(--brand-primary-light); }
+    nav.sections a.on { box-shadow: inset 0 -3px 0 var(--ct-blue); border-radius: 0; }
+    /* Menu button that replaces the section links on narrower screens */
+    details.pages { display: none; position: relative; flex-shrink: 0; margin-left: auto; }
+    details.pages > summary { list-style: none; cursor: pointer; font: 600 .85rem 'Open Sans', sans-serif; color: var(--brand-dark); border: 1px solid var(--brand-primary-text); border-radius: 999px; padding: .45rem 1rem; }
+    details.pages > summary::-webkit-details-marker { display: none; }
+    details.pages[open] > summary, details.pages > summary:hover { background: var(--brand-primary-light); border-color: var(--brand-dark); }
+    details.pages .menu { position: absolute; right: 0; top: calc(100% + 9px); background: #fff; border: 1px solid var(--gray-border); border-radius: 8px; box-shadow: 0 8px 24px rgba(3,50,61,.25); padding: .5rem; width: 230px; z-index: 1200; }
+    details.pages .menu a { display: block; padding: .5rem .6rem; border-radius: 4px; color: var(--brand-dark); text-decoration: none; font-size: .9rem; font-weight: 600; }
+    details.pages .menu a:hover { background: var(--brand-primary-light); color: var(--brand-primary-text); }
+
+    /* Hero: photo over teal-deep with a scrim. Recheck text contrast when the photo changes. */
+    .hero { position: relative; min-height: 70vh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--ct-teal-deep); }
+    .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,50,61,.2) 0%, rgba(3,50,61,.6) 55%, rgba(3,50,61,.92) 100%); }
+    .hero-text { position: relative; z-index: 1; max-width: var(--wrap); width: 100%; margin: 0 auto; padding: 4rem 1.75rem 4.5rem; }
+    .hero .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ct-mist); }
+    .hero h1 { color: #fff; font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 800; line-height: 1.02; letter-spacing: -.01em; margin: .35rem 0 .3rem; }
+    .hero .sub { font-size: clamp(1.15rem, 2.4vw, 1.6rem); font-weight: 600; }
+    .hero .lede { max-width: 40rem; font-size: 1.05rem; margin: .9rem 0 1.6rem; color: var(--ct-blue-light); }
+    .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+    .btn { display: inline-flex; align-items: center; gap: .45rem; font: 700 .95rem 'Open Sans', sans-serif; text-decoration: none; padding: .72rem 1.2rem; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
+    .btn.primary { background: var(--brand-primary); color: #fff; }
+    .btn.primary:hover { background: var(--brand-primary-hover); }
+    .btn.outline { color: var(--brand-primary-text); border-color: var(--brand-primary-text); background: #fff; }
+    .btn.outline:hover { background: var(--brand-primary-light); }
+    .btn.ghost { color: #fff; border-color: rgba(255,255,255,.75); background: rgba(3,50,61,.25); }
+    .btn.ghost:hover { background: rgba(255,255,255,.14); border-color: #fff; }
+
+    /* Bands */
+    .band { padding: 5rem 0; }
+    .band.tint { background: var(--brand-page); }
+    .kicker { font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-primary-text); margin-bottom: .35rem; }
+    h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 800; line-height: 1.2; margin-bottom: .9rem; }
+    h3 { font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+    .lede { font-size: 1.08rem; max-width: 46rem; }
+    .credit { font-size: .78rem; color: var(--gray-text); margin-top: .6rem; }
+
+    /* Cards: one colored edge each. The edge is decoration, so raw palette colors are fine. */
+    ul.cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+    ul.cards li { background: #fff; border: 1px solid var(--gray-border); border-top: 5px solid var(--c, var(--ct-blue)); border-radius: 10px; padding: 1.3rem; font-size: .95rem; }
+    ul.cards h3 { margin-bottom: .4rem; }
+    .doc { display: block; background: #fff; border: 1px solid var(--gray-border); border-left: 5px solid var(--ct-blue); border-radius: 10px; padding: 1.3rem 1.4rem; color: var(--brand-dark); text-decoration: none; max-width: 34rem; margin-top: 1.5rem; }
+    a.doc:hover { border-color: var(--brand-primary-text); box-shadow: var(--brand-shadow); }
+    .doc p { font-size: .95rem; color: var(--brand-text); }
+    .doc .open { display: block; margin-top: .8rem; font-size: .9rem; font-weight: 700; color: var(--brand-primary-text); }
+    .chip { display: inline-block; font-size: .7rem; font-weight: 700; padding: .14rem .6rem; border-radius: 999px; }
+    .chip.now { background: var(--ct-red-text); color: #fff; }
+
+    /* Schedule: across on wide screens, down the left edge on phones. State is in the words as well as the color. */
+    ol.timeline { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2rem; }
+    ol.timeline li { position: relative; padding: 1.9rem 1.2rem 0 0; }
+    ol.timeline li::before { content: ""; position: absolute; top: .55rem; left: 0; right: 0; height: 4px; background: var(--ct-mist); }
+    ol.timeline li::after { content: ""; position: absolute; top: 0; left: 0; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid var(--ct-mist); }
+    ol.timeline li.done::before { background: var(--ct-green-text); }
+    ol.timeline li.done::after { border-color: var(--ct-green-text); background: var(--ct-green-text); }
+    ol.timeline li.now::before { background: linear-gradient(90deg, var(--ct-red-text) 0 45%, var(--ct-mist) 45%); }
+    ol.timeline li.now::after { border-color: var(--ct-red-text); }
+    .timeline .when { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gray-text); }
+    .timeline li.done .when { color: var(--ct-green-text); }
+    .timeline li.now .when { color: var(--ct-red-text); }
+    .timeline .what { display: block; font-size: 1.05rem; font-weight: 700; color: var(--brand-dark); margin-top: .2rem; }
+
+    #chart { height: 360px; margin-top: 1.5rem; }
+    details.data { margin-top: 1rem; }
+    details.data summary { color: var(--brand-primary-text); font-weight: 600; cursor: pointer; }
+    details.data table { border-collapse: collapse; margin-top: .6rem; font-size: .92rem; }
+    details.data th, details.data td { border: 1px solid var(--gray-border); padding: .35rem .7rem; text-align: right; }
+    details.data th:first-child { text-align: left; }
+    details.data thead th { background: var(--brand-page); color: var(--brand-dark); }
+
+    /* Partner logos sit in a white band above the footer, not in the header */
+    .logos { display: flex; justify-content: center; align-items: center; gap: 1rem 2.5rem; flex-wrap: wrap; background: #fff; border-top: 1px solid var(--gray-border); padding: 1.2rem 1.75rem; }
+    .logos img { height: 46px; width: auto; }
+    footer.site { background: var(--brand-dark); color: var(--ct-mist); font-size: .84rem; padding: 1.4rem 0; }
+    footer.site .wrap { display: flex; gap: 1rem 2rem; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+    footer.site a { color: #fff; font-weight: 600; }
+
+    @media (max-width: 1100px) { nav.sections { display: none; } details.pages { display: inline-block; } }
+    @media (max-width: 860px) {
+      .band { padding: 3.5rem 0; } ul.cards { grid-template-columns: 1fr; }
+      ol.timeline { grid-template-columns: 1fr; }
+      ol.timeline li { padding: 0 0 1.6rem 2.2rem; }
+      ol.timeline li::before { top: 0; bottom: 0; left: 7px; right: auto; width: 4px; height: auto; }
+      ol.timeline li.now::before { background: linear-gradient(180deg, var(--ct-red-text) 0 45%, var(--ct-mist) 45%); }
+    }
+    @media (max-width: 560px) {
+      .bar { padding: 0 1rem; gap: .6rem; }
+      .bar .brand { display: none; }
+      .bar .logo.program img { height: 50px; }
+      .bar .logo.agency-logo img { height: 36px; }
+      .wrap, .hero-text { padding-left: 1rem; padding-right: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body data-brand="connecting-tahoe">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="bar">
+      <a class="logo program" href="#top"><img src="../logos/connecting-tahoe-logo.png" alt="Connecting Tahoe" /></a>
+      <a class="brand" href="#top"><span class="program-name">Connecting Tahoe</span><span class="name">Plan name</span></a>
+      <nav class="sections" aria-label="Sections">
+        <a href="#overview">Overview</a><a href="#goals">Goals</a><a href="#schedule">Schedule</a><a href="#data">Data</a><a href="#documents">Documents</a>
+      </nav>
+      <details class="pages"><summary>Menu</summary><nav class="menu" aria-label="Sections menu">
+        <a href="#overview">Overview</a><a href="#goals">Goals</a><a href="#schedule">Schedule</a><a href="#data">Data</a><a href="#documents">Documents</a>
+      </nav></details>
+      <a class="logo agency-logo" href="https://www.trpa.gov/" target="_blank" rel="noopener"><img src="../logos/TRPALogo_COLOR.png" alt="Tahoe Regional Planning Agency" /></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="hero" id="top">
+      <!-- <img src="assets/img/hero.jpg" alt="" fetchpriority="high" /> -->
+      <div class="hero-text">
+        <p class="eyebrow">Lake Tahoe Basin</p>
+        <h1>Connecting Tahoe</h1>
+        <p class="sub">Plan name, spelled out in full</p>
+        <p class="lede">One plain sentence on what this plan changes for people who travel here.</p>
+        <div class="actions">
+          <a class="btn primary" href="#overview">Read the overview</a>
+          <a class="btn ghost" href="#documents">See plan documents</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="overview">
+      <div class="wrap">
+        <p class="kicker">Project overview</p>
+        <h2>What the plan does</h2>
+        <p class="lede">Two or three sentences in plain language. Spell out an acronym the first time it appears, and say who leads the work and who it serves.</p>
+      </div>
+    </section>
+
+    <section class="band tint" id="goals">
+      <div class="wrap">
+        <p class="kicker">Goals</p>
+        <h2>What we are working toward</h2>
+        <ul class="cards" role="list">
+          <li style="--c:var(--ct-red)"><h3>Safety</h3>One sentence on the goal.</li>
+          <li style="--c:var(--ct-sage)"><h3>Mobility</h3>One sentence on the goal.</li>
+          <li style="--c:var(--ct-green)"><h3>Environment</h3>One sentence on the goal.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="schedule">
+      <div class="wrap">
+        <p class="kicker">Schedule</p>
+        <h2>Where the plan stands</h2>
+        <ol class="timeline">
+          <li class="done"><span class="when">Spring 2026 (complete)</span><span class="what">Existing conditions</span></li>
+          <li class="now"><span class="when">Fall 2026</span><span class="what">Draft plan</span> <span class="chip now">We are here</span></li>
+          <li><span class="when">Spring 2027</span><span class="what">Final plan</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band tint" id="data">
+      <div class="wrap">
+        <p class="kicker">Data</p>
+        <h2>A chart in the brand colorway</h2>
+        <p class="lede">State the finding in a sentence, then show the chart. Values are placeholders.</p>
+        <div id="chart" role="img" aria-label="Bar chart of placeholder trips by mode for 2023 through 2025. Replace this label with the chart's finding."></div>
+        <details class="data"><summary>Show the data as a table</summary><div id="chartTable"></div></details>
+        <p class="credit">Source: name the dataset and the year.</p>
+      </div>
+    </section>
+
+    <section class="band" id="documents">
+      <div class="wrap">
+        <p class="kicker">Documents</p>
+        <h2>Plan documents</h2>
+        <a class="doc" href="#">
+          <h3>Document title</h3>
+          <p>One sentence on what is in it.</p>
+          <span class="open">Open the document (PDF)</span>
+        </a>
+        <p style="margin-top:1.5rem"><a class="btn outline" href="mailto:name@trpa.gov">Contact the project team</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Partner and funder logos go in this white band, each with alt text. Uncomment when there are some.
+  <div class="logos">
+    <img src="assets/img/partner-logo.png" alt="Partner name" loading="lazy" />
+  </div>
+  -->
+
+  <footer class="site">
+    <div class="wrap">
+      <span>Tahoe Regional Planning Agency</span>
+      <span><a href="https://www.trpa.gov/">trpa.gov</a> &nbsp; <a href="https://www.trpa.gov/contact/">Contact TRPA</a></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <script>
+    // Connecting Tahoe colorway: the six guide colors, then the two logo ring colors.
+    const CT_COLORS = ['#2B94D1', '#044554', '#BA5B53', '#98CA4D', '#E4CB3F', '#54746A', '#9C6213', '#679650'];
+    const CT_LAYOUT = {
+      font: { family: 'Open Sans, system-ui, sans-serif', color: '#2B5561', size: 13 },
+      paper_bgcolor: 'transparent',
+      plot_bgcolor: 'transparent',
+      margin: { t: 30, r: 20, b: 40, l: 50 },
+      xaxis: { gridcolor: '#DCE3E6', linecolor: '#DCE3E6', tickfont: { color: '#5A6C73' } },
+      yaxis: { gridcolor: '#DCE3E6', linecolor: '#DCE3E6', tickfont: { color: '#5A6C73' } },
+      colorway: CT_COLORS,
+      hoverlabel: { font: { family: 'Open Sans, sans-serif' } }
+    };
+    // Direct labels plus a thin teal outline give every bar a second channel,
+    // which Green and Gold need because they are under 3 to 1 on white.
+    const years = ['2023', '2024', '2025'];
+    const series = { Transit: [12, 14, 17], Biking: [8, 9, 11], Walking: [6, 7, 7], Driving: [30, 29, 27] };
+    const traces = Object.entries(series).map(([name, y]) => ({
+      type: 'bar', name, x: years, y,
+      text: y.map(String), textposition: 'outside', cliponaxis: false,
+      marker: { line: { color: '#044554', width: 1 } }
+    }));
+    // The same numbers as a table, for readers who cannot use the chart
+    document.getElementById('chartTable').innerHTML =
+      '<table><thead><tr><th scope="col">Mode</th>' + years.map(y => `<th scope="col">${y}</th>`).join('') + '</tr></thead><tbody>' +
+      Object.entries(series).map(([name, y]) => `<tr><th scope="row">${name}</th>${y.map(v => `<td>${v}</td>`).join('')}</tr>`).join('') +
+      '</tbody></table>';
+    // Mark the section in view in the header links
+    const links = [...document.querySelectorAll('nav.sections a')];
+    const spy = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+    // Close the small-screen menu after a link is chosen
+    document.querySelectorAll('details.pages .menu a').forEach(a => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+    if (window.Plotly) {
+      Plotly.newPlot('chart', traces,
+        { ...CT_LAYOUT, barmode: 'group', legend: { orientation: 'h', y: 1.12 }, yaxis: { ...CT_LAYOUT.yaxis, title: { text: 'Trips (thousands)' } } },
+        { responsive: true, displayModeBar: false });
+    }
+  </script>
+</body>
+</html>
