@@ -46,6 +46,28 @@ White text on TRPA Blue is 4.89 and passes. Earlier notes that TRPA Blue falls u
 | `--tl-sky` | `#6BA3BE` | 2.76 | 2.50 | Never text |
 | `--tl-gold` | `#D4A843` | 2.21 | 2.00 | Never text |
 
+## Connecting Tahoe palette
+
+Computed Dec. 22, 2026. The page tint is `#F3F7F8` and the light blue well is `#E6F2F9`.
+
+| Token | Hex | On white | On page tint | On teal `#044554` | Text use |
+|---|---|---|---|---|---|
+| `--ct-teal` | `#044554` | 10.58 | 9.81 | n/a | Any size |
+| body text | `#2B5561` | 8.16 | 7.56 | 1.30 | Any size on light |
+| gray text | `#5A6C73` | 5.49 | 5.09 | 1.93 | Any size on light; 4.82 on the well |
+| `--ct-red-text` | `#A7524B` | 5.31 | 4.93 | 1.99 | Any size on light. White on it is 5.31 |
+| `--ct-blue-text` | `#2273A3` | 5.19 | 4.81 | 2.04 | Any size on light; 4.55 on the well. White on it is 5.19 |
+| `--ct-sage` | `#54746A` | 5.14 | 4.77 | 2.06 | Any size on light |
+| `--ct-green-text` | `#5B792E` | 4.98 | 4.61 | 2.13 | White, the tint, and its own tint (4.52). Fails on the well at 4.37 |
+| warning text | `#7D6F22` | 5.04 | 4.67 | 2.10 | White, the tint, and its own tint (4.62). Fails on the well at 4.42 |
+| `--ct-red` | `#BA5B53` | 4.46 | 4.13 | 2.37 | Large text and fills only. White on it fails for normal size labels |
+| `--ct-blue` | `#2B94D1` | 3.35 | 3.11 | 3.15 | Never small text. White on a Blue button fails; use `--ct-blue-text` as the fill |
+| `--ct-green` | `#98CA4D` | 1.93 | 1.79 | 5.49 | Never text on light. Passes as text on teal |
+| `--ct-gold` | `#E4CB3F` | 1.63 | 1.51 | 6.51 | Never text on light. Passes on teal; the focus ring pairs it with a teal ring |
+| `--ct-mist` | `#BFDDEE` | 1.42 | 1.32 | 7.45 | Text on teal only |
+
+In the Connecting Tahoe chart sequence, Green (1.93) and Gold (1.63) fall under 3:1 on white, so they need the direct labels or teal outline described under Chart colors, with `#044554` in place of navy.
+
 ## Semantic tokens in `trpa-agency/tools` `assets/trpa-tokens.css`
 
 Pages should read the semantic tokens, not raw hex. These pairs were checked as the stylesheet sets them:

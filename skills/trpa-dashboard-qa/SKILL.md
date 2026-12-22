@@ -158,5 +158,5 @@ When invoked, produce a checklist report (Markdown) with:
 ## Pairs with
 
 - **`trpa-dashboard-stack`** — defines the tech stack the dashboards are built in.
-- **`trpa-brand` / `trpa-eip-brand` / `tahoe-living-brand`** — for the brand verification step.
+- **`trpa-brand` / `trpa-eip-brand` / `tahoe-living-brand` / `trpa-connecting-tahoe-brand`** — for the brand verification step.
 - **`trpa-accessibility`** — the agency accessibility standard and full audit.
