@@ -24,6 +24,7 @@ A Claude plugin marketplace containing the skills used by Tahoe Regional Plannin
 | `trpa-data-validation` | QA and data validation for pipelines and datasets: code against claims, data against code, null and APN conventions, sources of truth, year over year checks, tests, and a lead summary with confidence scores |
 | `trpa-storymap-to-webpage` | Rebuild an ArcGIS StoryMap as a TRPA web page on GitHub Pages: extractor with web map layer checks, image prep, link checker, and a block template |
 | `trpa-accessibility` | Web accessibility standard (WCAG 2.2 AA, which covers the ADA Title II rule): static HTML scanner, axe-core browser run, brand colors checked for contrast, accessible patterns for Plotly, ArcGIS, Calcite, and AG Grid, manual checks, and an audit report |
+| `laws-of-ux` | Laws of UX for TRPA front ends: principles by page type, decision rules for filters, layout, maps, forms, and loading states, and a severity-ranked UX review |
 
 ## Design system
 
@@ -77,6 +78,7 @@ Or install everything. The install command takes one plugin at a time, so run ea
 /plugin install trpa-data-validation@trpa-claude-skills
 /plugin install trpa-storymap-to-webpage@trpa-claude-skills
 /plugin install trpa-accessibility@trpa-claude-skills
+/plugin install laws-of-ux@trpa-claude-skills
 ```
 
 **To check what's installed:** `/plugin list`
@@ -108,6 +110,7 @@ trpa-claude-skills/
 ├── README.md                   # this file
 ├── LICENSE
 └── skills/
+    ├── laws-of-ux/
     ├── tahoe-living-brand/
     ├── trpa-brand/
     ├── trpa-accessibility/
