@@ -19,11 +19,12 @@ This skill decides structure, interaction, and emphasis. Other skills own the re
 - Accessibility: `trpa-accessibility`
 - Pre-deploy checks: `trpa-dashboard-qa`
 
-If one of these is not available, continue without it and say so.
+If one of these is not available, continue without it and say so in one line.
 
 ## Pick a mode
 
 - **Build:** the user wants something made or changed. Follow the build workflow and apply the rules quietly.
+- **Advise:** the user asks a design question, such as where a control should go, which control to use, or which of two layouts is better. Follow the advise workflow. Do not build or edit files unless asked.
 - **Review:** the user wants a critique or asks why something feels hard to use. Follow the review workflow. Do not edit files unless asked.
 
 ## Build workflow
@@ -140,6 +141,16 @@ Use this order: accurate and honest content, accessibility, finishing the main t
 - **Convention against a better idea:** keep the convention unless there is evidence for the new pattern.
 - **Emphasis against neutrality:** public agency pages may highlight a result, but not at the cost of scale, context, or uncertainty.
 
+## Advise workflow
+
+The user asked one question. Answer it and stop, because every extra suggestion is a decision they did not ask to make and it buries the answer.
+
+1. Read enough of the page or description to know what the element in question affects.
+2. Give the recommendation in the first sentence or two.
+3. Give the reasons that decided it, and name the one or two alternatives a reasonable person would pick, each with why not.
+4. Add only what the recommendation needs to work: something that would break, mislead, or look broken if the user followed the advice as given. A filter that leaves one chart unchanged is an example. Leave out other improvements to the page, however good. If one seems important, offer it in a single closing line.
+5. Keep the reply to roughly 300 words (**default**) unless the user asks for more depth. Include a snippet only when it shows the placement better than a sentence would.
+
 ## Review workflow
 
 1. Establish the audience and main task. State the assumption if it was not given.
@@ -151,7 +162,7 @@ Use this order: accurate and honest content, accessibility, finishing the main t
    - **Low:** polish
 5. Give a specific fix that can be built with the current stack.
 
-Report in this format, highest severity first, with no more than about eight findings:
+Report in this format, highest severity first, with at most eight findings and one problem per row. A short list gets fixed and a long one gets skimmed, so the cap is what gets the important problems fixed. When more than eight turn up, keep the eight that most affect the main task. Do not start a second list for the rest, and do not fold separate problems into one row to make room. Use the **Left out** line to say how many remain.
 
 ```markdown
 ## UX review: page name
@@ -165,6 +176,7 @@ Checked: live page, code, or screenshot, and widths. Not checked: ...
 
 **Keep:** what works and should survive the changes
 **Test with users:** the one or two calls that need evidence
+**Left out:** how many smaller issues are not listed, with an offer to list them, or "none"
 ```
 
 Example finding:
