@@ -2,6 +2,12 @@
 
 Newest first. One entry per decision someone could reasonably re-litigate. Record the why, not the what; the what is in git.
 
+## 2026-12-29: laws-of-ux reviews stop at eight findings, and design questions get a short answer
+
+**Why:** The first skill-creator tests showed the skill's "about eight findings" cap did not hold: the review listed eight rows, added five more under a second heading, and packed two or three problems into some rows. The cap is now firm, one problem per row, with a Left out line that counts what was dropped and offers to list it. The same tests showed a placement question ("where should the year filter go") answered at 628 words with seven unrequested add-ons, against 409 words with no skill. The skill now has a third mode, Advise, which answers first, gives the deciding reasons and the alternatives, adds only what the advice needs to work, and aims for about 300 words. After the edit, two clean review runs each listed exactly eight findings and two question runs came in at 360 and 338 words with the same recommendation.
+**Alternatives considered:** Dropping the cap (the no-skill review listed 19 or more findings and caught an export bug the capped review did not list, but nothing in it said what to fix first); keeping a second "lower priority" list (that is the long list again under another name).
+**Revisit if:** staff ask for the left out items most of the time, a capped review leaves out something that should have blocked a release, or the Advise mode cuts advice people needed.
+
 ## 2026-12-29: laws-of-ux carries original guidance and links to the source, not the source text
 
 **Why:** The Laws of UX site (lawsofux.com, Jon Yablonski) is licensed CC BY-NC-ND 4.0, which does not allow derivatives, so `laws-of-ux` uses the principle names, links to the site, and writes its own decision rules and review format for TRPA pages. It is one SKILL.md with no `references/` folder. It decides structure, interaction, and emphasis only: the stack, brand, `dataviz`, `trpa-accessibility`, and `trpa-dashboard-qa` skills win in their own areas, and the skill says so. Numbers in it marked default (four visible filters, a combobox past about 10 options) are house starting points, not research findings. The name has no `trpa-` prefix; it matches the plugin name already installed on Mason's machine.
